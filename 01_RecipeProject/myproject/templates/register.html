@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Register{% endblock %}
+
+{% block content %}
+<div class="register-container">
+    <form method="POST" action="{% url 'register' %}" class="register-form">
+        {% csrf_token %}
+        <h2>Register</h2>
+
+        <div class="input-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" required aria-label="Username">
+        </div>
+        
+        <div class="input-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required aria-label="Email">
+        </div>
+
+        <div class="input-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required aria-label="Password">
+        </div>
+
+        <div class="input-group">
+            <label for="password_confirm">Confirm Password</label>
+            <input type="password" id="password_confirm" name="password_confirm" required aria-label="Confirm Password">
+        </div>
+
+        <button type="submit" class="btn">Create Account</button>
+
+        {% if error %}
+            <div class="alert alert-danger" role="alert">{{ error }}</div>
+        {% endif %}
+        <p>Already have an account? <a href="{% url 'login' %}">Login here</a></p>
+    </form>
+</div>
+{% endblock %}

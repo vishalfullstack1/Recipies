@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Manage Recipes{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <a href="{% url 'logout' %}" class="btn btn-danger">Logout</a>
+    <h2>Add New Recipe</h2>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="name">Recipe Name</label>
+            <input type="text" id="name" name="recipe_name" placeholder="Enter recipe name" required>
+        </div>
+        <div class="form-group">
+            <label for="description">Recipe Description</label>
+            <textarea id="description" name="recipe_description" placeholder="Enter recipe description" rows="4" required></textarea>
+        </div>
+        <div class="form-group">
+            <label for="image">Upload Image</label>
+            <input type="file" id="image" name="recipe_image" accept="image/*" required>
+        </div>
+        <button type="submit" class="btn">Add Recipe</button>
+    </form>
+
+    <h2>Search Recipes</h2>
+    <form method="get" action="{% url 'search_recipes' %}">
+        <div class="form-group">
+            <label for="search">Search</label>
+            <input type="search" id="search" name="query" placeholder="Type to search..." aria-label="Search recipes">
+            <button type="submit" class="btn">Search</button>
+        </div>
+    </form>
+
+    <hr>
+    <h2>All Recipes</h2>
+    <div class="table-container">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Recipe Name</th>
+                    <th scope="col">Recipe Description</th>
+                    <th scope="col">Image</th>
+                    <th scope="col">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for recipe in recipes %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ recipe.recipe_name }}</td>
+                    <td>{{ recipe.recipe_description }}</td>
+                    <td>
+                        {% if recipe.recipe_image %}
+                        <img src="{{ recipe.recipe_image.url }}" alt="{{ recipe.recipe_name }}" width="120">
+                        {% else %}
+                        No Image
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a href="{% url 'update_recipe' recipe.id %}" class="btn btn-warning">Update</a>
+                        <a href="{% url 'delete_recipe' recipe.id %}" class="btn btn-danger" onclick="return confirm('Are you sure?');">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
